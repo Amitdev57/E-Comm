@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Details - Watch Store</title>
+    <link rel="stylesheet" href="/webjars/bootstrap/5.1.3/css/bootstrap.min.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+        }
+
+        .navbar {
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%) !important;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            z-index: 1050;
+            position: relative;
+            overflow: visible !important;
+        }
+
+        .navbar-collapse {
+            overflow: visible !important;
+        }
+
+        .navbar-nav {
+            overflow: visible !important;
+        }
+
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 1.5rem;
+            background: linear-gradient(45deg, #ffd700, #ffed4e);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-link {
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-link:hover {
+            color: #ffd700 !important;
+            transform: translateY(-1px);
+        }
+
+        .profile-dropdown {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .profile-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #ffd700, #ffed4e);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #2c3e50;
+            font-size: 1.2rem;
+            font-weight: 700;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+        }
+
+        .profile-dropdown:hover .profile-icon {
+            box-shadow: 0 4px 12px rgba(255,215,0,0.4);
+            transform: scale(1.05);
+        }
+
+        .page-header {
+            background: linear-gradient(135deg, rgba(0,0,0,0.5) 0%, rgba(0,0,0,0.3) 100%),
+                        url('https://images.unsplash.com/photo-1547996160-81dfa63595aa?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 60px 0;
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .page-header h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            margin-bottom: 0.5rem;
+        }
+
+        .page-header p {
+            font-size: 1.2rem;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+        }
+
+        .content-container {
+            max-width: 1200px;
+            margin: 0 auto 3rem;
+            padding: 0 15px;
+        }
+
+        .detail-card {
+            background: rgba(255,255,255,0.98);
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        }
+
+        .order-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            border-bottom: 2px solid #f0f0f0;
+            padding-bottom: 1.5rem;
+        }
+
+        .order-header h2 {
+            color: #2c3e50;
+            font-weight: 700;
+            margin: 0;
+        }
+
+        .order-id {
+            font-size: 1.3rem;
+            color: #ffd700;
+            font-weight: 700;
+        }
+
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.8rem 1.5rem;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        .status-confirmed {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .status-processing {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .status-shipped {
+            background: #d1ecf1;
+            color: #0c5460;
+        }
+
+        .status-delivered {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .status-cancelled {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .tracking-section {
+            margin: 2rem 0;
+            padding: 2rem;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            border-radius: 15px;
+            border-left: 4px solid #ffd700;
+        }
+
+        .tracking-section h3 {
+            color: #2c3e50;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .tracking-number {
+            background: white;
+            padding: 1rem;
+            border-radius: 10px;
+            font-family: 'Courier New', monospace;
+            font-weight: 700;
+            color: #ffd700;
+            display: inline-block;
+            margin: 0.5rem 0;
+        }
+
+        .timeline {
+            display: flex;
+            gap: 2rem;
+            margin-top: 2rem;
+            position: relative;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            top: 30px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: #ddd;
+            z-index: 0;
+        }
+
+        .timeline-item {
+            flex: 1;
+            position: relative;
+            z-index: 1;
+        }
+
+        .timeline-dot {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: #ddd;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1rem;
+            border: 3px solid white;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            color: #7f8c8d;
+            font-weight: 700;
+            font-size: 1.5rem;
+        }
+
+        .timeline-item.active .timeline-dot {
+            background: #ffd700;
+            color: #2c3e50;
+        }
+
+        .timeline-item.completed .timeline-dot {
+            background: #2ecc71;
+            color: white;
+        }
+
+        .timeline-label {
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 0.3rem;
+        }
+
+        .timeline-date {
+            font-size: 0.85rem;
+            color: #7f8c8d;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .info-box {
+            background: #f8f9fb;
+            border-radius: 15px;
+            padding: 1.5rem;
+        }
+
+        .info-box h4 {
+            color: #2c3e50;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .info-box p {
+            margin: 0.5rem 0;
+            color: #555;
+        }
+
+        .info-box strong {
+            color: #2c3e50;
+        }
+
+        .items-section {
+            margin: 2rem 0;
+        }
+
+        .items-section h3 {
+            color: #2c3e50;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .order-item {
+            display: flex;
+            gap: 1.5rem;
+            background: #f8f9fb;
+            border-radius: 15px;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            border-left: 4px solid #ffd700;
+        }
+
+        .item-image {
+            width: 120px;
+            height: 120px;
+            object-fit: cover;
+            border-radius: 10px;
+            background: white;
+            padding: 0.5rem;
+        }
+
+        .item-details {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .item-name {
+            font-weight: 700;
+            color: #2c3e50;
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .item-specs {
+            font-size: 0.9rem;
+            color: #7f8c8d;
+            margin-bottom: 0.5rem;
+        }
+
+        .item-price {
+            font-weight: 700;
+            color: #ffd700;
+            font-size: 1.2rem;
+        }
+
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .summary-card {
+            background: linear-gradient(135deg, #ffd700 0%, #ffed4e 100%);
+            border-radius: 15px;
+            padding: 1.5rem;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(255,215,0,0.2);
+        }
+
+        .summary-card h4 {
+            color: #2c3e50;
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            margin-bottom: 0.5rem;
+        }
+
+        .summary-card .value {
+            color: #2c3e50;
+            font-weight: 700;
+            font-size: 1.5rem;
+        }
+
+        .btn-back {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: linear-gradient(45deg, #2c3e50, #34495e);
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn-back:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(44,62,80,0.3);
+            color: white;
+        }
+
+        .footer {
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+            margin-top: 4rem;
+        }
+
+        .footer p {
+            margin: 0;
+        }
+
+        @media (max-width: 768px) {
+            .grid-2 {
+                grid-template-columns: 1fr;
+            }
+
+            .order-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1rem;
+            }
+
+            .timeline {
+                flex-direction: column;
+                gap: 1.5rem;
+            }
+
+            .timeline::before {
+                top: 0;
+                left: 25px;
+                right: auto;
+                width: 2px;
+                height: 100%;
+            }
+
+            .summary-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .order-item {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .item-image {
+                width: 100%;
+                height: 200px;
+            }
+        }
+    </style>
+    <th:block th:replace="fragments/navbar :: navStyles"></th:block>
+</head>
+<body>
+    <th:block th:replace="fragments/navbar :: navFragment"></th:block>
+
+    <div class="page-header">
+        <div class="container">
+            <h1>Order Details</h1>
+            <p>View your complete order information and tracking status</p>
+        </div>
+    </div>
+
+    <div class="container content-container">
+        <div class="detail-card">
+            <div class="order-header">
+                <div>
+                    <h2>Order <span class="order-id" th:text="'#' + ${order.id}">12345</span></h2>
+                    <p class="text-muted mb-0" th:text="${#temporals.format(order.createdAt, 'MMMM dd, yyyy HH:mm')}">April 08, 2026 03:45 PM</p>
+                </div>
+                <div>
+                    <span th:if="${order.status == 'Confirmed'}" class="status-badge status-confirmed">
+                        <i class="fas fa-check-circle"></i>
+                        <span th:text="${order.status}">Confirmed</span>
+                    </span>
+                    <span th:if="${order.status != 'Confirmed' and order.status != 'Cancelled'}" class="status-badge status-processing">
+                        <i class="fas fa-hourglass-start"></i>
+                        <span th:text="${order.status}">Processing</span>
+                    </span>
+                    <span th:if="${order.status == 'Cancelled'}" class="status-badge status-cancelled">
+                        <i class="fas fa-times-circle"></i>
+                        <span th:text="${order.status}">Cancelled</span>
+                    </span>
+                </div>
+            </div>
+
+            <!-- Tracking Section -->
+            <div class="tracking-section">
+                <h3>
+                    <i class="fas fa-truck" style="color: #ffd700;"></i>
+                    Tracking Information
+                </h3>
+                <div>
+                    <p class="mb-2"><strong>Tracking Number:</strong></p>
+                    <div class="tracking-number" th:text="${order.trackingNumber}">TRK1234567890</div>
+                </div>
+                <div class="mt-3">
+                    <p class="mb-2"><strong>Tracking Status:</strong></p>
+                    <div class="status-badge" style="background: #d1ecf1; color: #0c5460; margin-top: 0.5rem;">
+                        <i class="fas fa-package"></i>
+                        <span th:text="${order.trackingStatus}">In Transit</span>
+                    </div>
+                </div>
+
+                <!-- Timeline of Delivery Progress -->
+                <div class="timeline mt-4">
+                    <div class="timeline-item completed">
+                        <div class="timeline-dot"><i class="fas fa-check"></i></div>
+                        <div class="timeline-label">Order Confirmed</div>
+                        <div class="timeline-date" th:text="${#temporals.format(order.createdAt, 'MMM dd')}">Apr 08</div>
+                    </div>
+                    <div th:class="'timeline-item ' + (${order.trackingStatus.contains('Shipped') or order.trackingStatus.contains('In Transit') or order.trackingStatus.contains('Delivered') ? 'completed' : order.trackingStatus.contains('Processing') ? 'active' : ''})">
+                        <div class="timeline-dot"><i class="fas fa-cube"></i></div>
+                        <div class="timeline-label">Processing</div>
+                        <div class="timeline-date">Apr 09-10</div>
+                    </div>
+                    <div th:class="'timeline-item ' + (${order.trackingStatus.contains('In Transit') or order.trackingStatus.contains('Delivered') ? 'completed' : order.trackingStatus.contains('Shipped') ? 'active' : ''})">
+                        <div class="timeline-dot"><i class="fas fa-airplane"></i></div>
+                        <div class="timeline-label">Shipped</div>
+                        <div class="timeline-date">Apr 11</div>
+                    </div>
+                    <div th:class="'timeline-item ' + (${order.trackingStatus.contains('Delivered') ? 'completed' : order.trackingStatus.contains('In Transit') or order.trackingStatus.contains('Out for Delivery') ? 'active' : ''})">
+                        <div class="timeline-dot"><i class="fas fa-box"></i></div>
+                        <div class="timeline-label">In Transit</div>
+                        <div class="timeline-date">Apr 12-14</div>
+                    </div>
+                    <div th:class="'timeline-item ' + (${order.trackingStatus.contains('Delivered') ? 'completed' : order.trackingStatus.contains('Out for Delivery') ? 'active' : ''})">
+                        <div class="timeline-dot"><i class="fas fa-home"></i></div>
+                        <div class="timeline-label">Out for Delivery</div>
+                        <div class="timeline-date">Apr 15</div>
+                    </div>
+                    <div th:class="'timeline-item ' + (${order.trackingStatus.contains('Delivered') ? 'completed' : ''})">
+                        <div class="timeline-dot"><i class="fas fa-check"></i></div>
+                        <div class="timeline-label">Delivered</div>
+                        <div class="timeline-date" th:text="${#temporals.format(order.estimatedDeliveryDate, 'MMM dd')}">Apr 15</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Estimated Delivery -->
+            <div class="summary-grid">
+                <div class="summary-card">
+                    <h4><i class="fas fa-calendar-alt me-1"></i>Estimated Delivery</h4>
+                    <div class="value" th:text="${#temporals.format(order.estimatedDeliveryDate, 'MMM dd, yyyy')}">Apr 15, 2026</div>
+                </div>
+                <div class="summary-card">
+                    <h4><i class="fas fa-money-bill-wave me-1"></i>Order Total</h4>
+                    <div class="value">$<span th:text="${#numbers.formatDecimal(order.totalPrice, 1, 2)}">2999.00</span></div>
+                </div>
+                <div class="summary-card">
+                    <h4><i class="fas fa-credit-card me-1"></i>Payment Method</h4>
+                    <div class="value" style="font-size: 1rem;" th:text="${order.paymentMethod}">Cash on Delivery</div>
+                </div>
+            </div>
+
+            <!-- Order Items -->
+            <div class="items-section">
+                <h3><i class="fas fa-box me-1"></i>Order Items</h3>
+                <div th:each="item : ${order.orderItems}" class="order-item">
+                    <img th:src="${item.watch.imageUrl}" th:alt="${item.watch.name}" class="item-image">
+                    <div class="item-details">
+                        <div class="item-name" th:text="${item.watch.name}">Premium Watch</div>
+                        <div class="item-specs">
+                            <span>Quantity: <strong th:text="${item.quantity}">1</strong></span>
+                            <span class="ms-3">Unit Price: <strong>$<span th:text="${#numbers.formatDecimal(item.price, 1, 2)}">2999.00</span></strong></span>
+                        </div>
+                        <div class="item-price">
+                            Subtotal: $<span th:text="${#numbers.formatDecimal(item.totalPrice, 1, 2)}">2999.00</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Shipping & Billing Information -->
+            <div class="grid-2">
+                <div class="info-box">
+                    <h4><i class="fas fa-truck me-2" style="color: #ffd700;"></i>Shipping Address</h4>
+                    <p><strong th:text="${order.fullName}">Jane Doe</strong></p>
+                    <p th:text="${order.address}">123 Main Street</p>
+                    <p th:text="${order.city + ', ' + order.state}">New York, NY</p>
+                    <p th:text="${order.pincode}">10001</p>
+                    <p><strong>Phone:</strong> <span th:text="${order.phone}">+1 (555) 123-4567</span></p>
+                </div>
+
+                <div class="info-box">
+                    <h4><i class="fas fa-info-circle me-2" style="color: #ffd700;"></i>Order Information</h4>
+                    <p><strong>Order ID:</strong> <span th:text="${order.id}">12345</span></p>
+                    <p><strong>Order Date:</strong> <span th:text="${#temporals.format(order.createdAt, 'MMM dd, yyyy')}">Apr 08, 2026</span></p>
+                    <p><strong>Status:</strong> <span th:text="${order.status}">Confirmed</span></p>
+                    <p><strong>Payment Method:</strong> <span th:text="${order.paymentMethod}">Cash on Delivery</span></p>
+                    <p><strong>Tracking Status:</strong> <span th:text="${order.trackingStatus}">Processing</span></p>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="mt-4">
+                <a href="/orders" class="btn-back">
+                    <i class="fas fa-arrow-left"></i>
+                    Back to Orders
+                </a>
+                <a href="/" class="btn-back ms-2" style="background: linear-gradient(45deg, #3498db, #2980b9);">
+                    <i class="fas fa-home"></i>
+                    Continue Shopping
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 Watch Store. All rights reserved. Premium Timepieces for Every Occasion.</p>
+        </div>
+    </footer>
+
+    <script src="/webjars/bootstrap/5.1.3/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

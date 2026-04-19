@@ -1,0 +1,688 @@
+{
+  "info": {
+    "_postman_id": "watch-store-api-collection",
+    "name": "Watch Store API - Complete Collection",
+    "description": "Complete API collection for Watch Store e-commerce platform. Import into Postman to test all endpoints.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "version": "1.0"
+  },
+  "item": [
+    {
+      "name": "AUTHENTICATION",
+      "item": [
+        {
+          "name": "Register User",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "  pm.globals.set('username', 'testuser');",
+                  "  pm.globals.set('password', 'password123');",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/x-www-form-urlencoded"
+              }
+            ],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "username",
+                  "value": "testuser",
+                  "type": "text"
+                },
+                {
+                  "key": "password",
+                  "value": "password123",
+                  "type": "text"
+                },
+                {
+                  "key": "email",
+                  "value": "testuser@example.com",
+                  "type": "text"
+                },
+                {
+                  "key": "firstName",
+                  "value": "John",
+                  "type": "text"
+                },
+                {
+                  "key": "lastName",
+                  "value": "Doe",
+                  "type": "text"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/register",
+              "host": ["{{base_url}}"],
+              "path": ["register"]
+            },
+            "description": "Register a new user account"
+          },
+          "response": []
+        },
+        {
+          "name": "Login User",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Login successful', function() {",
+                  "  pm.expect(pm.response.code).to.be.oneOf([200, 302]);",
+                  "});",
+                  "",
+                  "if (pm.response.headers.get('Set-Cookie')) {",
+                  "  var cookies = pm.response.headers.get('Set-Cookie');",
+                  "  pm.globals.set('sessionCookie', cookies);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/x-www-form-urlencoded"
+              }
+            ],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "username",
+                  "value": "{{username}}",
+                  "type": "text"
+                },
+                {
+                  "key": "password",
+                  "value": "{{password}}",
+                  "type": "text"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/login",
+              "host": ["{{base_url}}"],
+              "path": ["login"]
+            },
+            "description": "Login with username and password"
+          },
+          "response": []
+        },
+        {
+          "name": "Logout User",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/logout",
+              "host": ["{{base_url}}"],
+              "path": ["logout"]
+            },
+            "description": "Logout current user"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "PRODUCTS & BROWSE",
+      "item": [
+        {
+          "name": "Get Homepage - All Watches",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/",
+              "host": ["{{base_url}}"],
+              "path": [""]
+            },
+            "description": "Get homepage with all featured watches"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Watch by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/watch/1",
+              "host": ["{{base_url}}"],
+              "path": ["watch", "1"]
+            },
+            "description": "Get product details for a specific watch"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Watches by Category - Luxury",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/category/Luxury",
+              "host": ["{{base_url}}"],
+              "path": ["category", "Luxury"]
+            },
+            "description": "Filter watches by category"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Watches by Category - Men",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/category/Men",
+              "host": ["{{base_url}}"],
+              "path": ["category", "Men"]
+            },
+            "description": "Filter watches by Men's category"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Watches by Category - Women",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/category/Women",
+              "host": ["{{base_url}}"],
+              "path": ["category", "Women"]
+            },
+            "description": "Filter watches by Women's category"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Watches by Category - Sports",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/category/Sports",
+              "host": ["{{base_url}}"],
+              "path": ["category", "Sports"]
+            },
+            "description": "Filter watches by Sports category"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Watches by Brand - Rolex",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/brand/Rolex",
+              "host": ["{{base_url}}"],
+              "path": ["brand", "Rolex"]
+            },
+            "description": "Filter watches by Rolex brand"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Watches by Brand - Omega",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/brand/Omega",
+              "host": ["{{base_url}}"],
+              "path": ["brand", "Omega"]
+            },
+            "description": "Filter watches by Omega brand"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Watches by Brand - Seiko",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/brand/Seiko",
+              "host": ["{{base_url}}"],
+              "path": ["brand", "Seiko"]
+            },
+            "description": "Filter watches by Seiko brand"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "SHOPPING CART",
+      "item": [
+        {
+          "name": "View Cart",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/cart",
+              "host": ["{{base_url}}"],
+              "path": ["cart"]
+            },
+            "description": "View current shopping cart"
+          },
+          "response": []
+        },
+        {
+          "name": "Add Watch to Cart",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/cart/add/1",
+              "host": ["{{base_url}}"],
+              "path": ["cart", "add", "1"]
+            },
+            "description": "Add a watch to shopping cart (guest/authenticated)"
+          },
+          "response": []
+        },
+        {
+          "name": "Add Another Watch to Cart",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/cart/add/2",
+              "host": ["{{base_url}}"],
+              "path": ["cart", "add", "2"]
+            },
+            "description": "Add different watch to cart"
+          },
+          "response": []
+        },
+        {
+          "name": "Update Cart Item Quantity",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/cart/update/1?quantity=3",
+              "host": ["{{base_url}}"],
+              "path": ["cart", "update", "1"],
+              "query": [
+                {
+                  "key": "quantity",
+                  "value": "3"
+                }
+              ]
+            },
+            "description": "Update quantity of item in cart"
+          },
+          "response": []
+        },
+        {
+          "name": "Remove Item from Cart",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/cart/remove/1",
+              "host": ["{{base_url}}"],
+              "path": ["cart", "remove", "1"]
+            },
+            "description": "Remove item from cart"
+          },
+          "response": []
+        },
+        {
+          "name": "Clear All Cart Items",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/cart/clear",
+              "host": ["{{base_url}}"],
+              "path": ["cart", "clear"]
+            },
+            "description": "Empty the entire shopping cart"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "CHECKOUT & ORDERS",
+      "item": [
+        {
+          "name": "Checkout Single Product",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/checkout/1",
+              "host": ["{{base_url}}"],
+              "path": ["checkout", "1"]
+            },
+            "description": "Start checkout process for single product (requires login)"
+          },
+          "response": []
+        },
+        {
+          "name": "Checkout from Cart",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/checkout/cart",
+              "host": ["{{base_url}}"],
+              "path": ["checkout", "cart"]
+            },
+            "description": "Proceed to checkout with all cart items (requires login)"
+          },
+          "response": []
+        },
+        {
+          "name": "Place Order - Single Product",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/x-www-form-urlencoded"
+              }
+            ],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "watchId",
+                  "value": "1",
+                  "type": "text"
+                },
+                {
+                  "key": "quantity",
+                  "value": "1",
+                  "type": "text"
+                },
+                {
+                  "key": "selectedColor",
+                  "value": "Black",
+                  "type": "text"
+                },
+                {
+                  "key": "selectedSize",
+                  "value": "42mm",
+                  "type": "text"
+                },
+                {
+                  "key": "fullName",
+                  "value": "John Doe",
+                  "type": "text"
+                },
+                {
+                  "key": "address",
+                  "value": "123 Main Street",
+                  "type": "text"
+                },
+                {
+                  "key": "city",
+                  "value": "New York",
+                  "type": "text"
+                },
+                {
+                  "key": "state",
+                  "value": "NY",
+                  "type": "text"
+                },
+                {
+                  "key": "pincode",
+                  "value": "10001",
+                  "type": "text"
+                },
+                {
+                  "key": "phone",
+                  "value": "5551234567",
+                  "type": "text"
+                },
+                {
+                  "key": "paymentMethod",
+                  "value": "Cash on Delivery",
+                  "type": "text"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/checkout/place",
+              "host": ["{{base_url}}"],
+              "path": ["checkout", "place"]
+            },
+            "description": "Submit order for single product (requires login)"
+          },
+          "response": []
+        },
+        {
+          "name": "Place Order - From Cart",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/x-www-form-urlencoded"
+              }
+            ],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "fullName",
+                  "value": "John Doe",
+                  "type": "text"
+                },
+                {
+                  "key": "address",
+                  "value": "123 Main Street",
+                  "type": "text"
+                },
+                {
+                  "key": "city",
+                  "value": "New York",
+                  "type": "text"
+                },
+                {
+                  "key": "state",
+                  "value": "NY",
+                  "type": "text"
+                },
+                {
+                  "key": "pincode",
+                  "value": "10001",
+                  "type": "text"
+                },
+                {
+                  "key": "phone",
+                  "value": "5551234567",
+                  "type": "text"
+                },
+                {
+                  "key": "paymentMethod",
+                  "value": "UPI",
+                  "type": "text"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/checkout/place",
+              "host": ["{{base_url}}"],
+              "path": ["checkout", "place"]
+            },
+            "description": "Submit order from shopping cart (requires login)"
+          },
+          "response": []
+        },
+        {
+          "name": "View My Orders",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/orders",
+              "host": ["{{base_url}}"],
+              "path": ["orders"]
+            },
+            "description": "View all orders for logged-in user (requires login)"
+          },
+          "response": []
+        },
+        {
+          "name": "Cancel Order",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/orders/cancel/1",
+              "host": ["{{base_url}}"],
+              "path": ["orders", "cancel", "1"]
+            },
+            "description": "Cancel a specific order (requires login)"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "WISHLIST",
+      "item": [
+        {
+          "name": "Add Watch to Wishlist",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/wishlist/add/1",
+              "host": ["{{base_url}}"],
+              "path": ["wishlist", "add", "1"]
+            },
+            "description": "Add watch to wishlist (requires login)"
+          },
+          "response": []
+        },
+        {
+          "name": "View Wishlist",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/wishlist",
+              "host": ["{{base_url}}"],
+              "path": ["wishlist"]
+            },
+            "description": "View all wishlisted items (requires login)"
+          },
+          "response": []
+        },
+        {
+          "name": "Remove from Wishlist",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/wishlist/remove/1",
+              "host": ["{{base_url}}"],
+              "path": ["wishlist", "remove", "1"]
+            },
+            "description": "Remove item from wishlist (requires login)"
+          },
+          "response": []
+        },
+        {
+          "name": "Clear Wishlist",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/wishlist/clear",
+              "host": ["{{base_url}}"],
+              "path": ["wishlist", "clear"]
+            },
+            "description": "Clear all items from wishlist (requires login)"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "USER PROFILE",
+      "item": [
+        {
+          "name": "View Profile",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/profile",
+              "host": ["{{base_url}}"],
+              "path": ["profile"]
+            },
+            "description": "View user profile page (requires login)"
+          },
+          "response": []
+        },
+        {
+          "name": "View Settings",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/settings",
+              "host": ["{{base_url}}"],
+              "path": ["settings"]
+            },
+            "description": "View user settings page (requires login)"
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8080",
+      "type": "string",
+      "description": "Base URL for Watch Store API"
+    },
+    {
+      "key": "username",
+      "value": "testuser",
+      "type": "string",
+      "description": "Username for authentication"
+    },
+    {
+      "key": "password",
+      "value": "password123",
+      "type": "string",
+      "description": "Password for authentication"
+    },
+    {
+      "key": "sessionCookie",
+      "value": "",
+      "type": "string",
+      "description": "Session cookie for maintaining authentication"
+    }
+  ]
+}

@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - Watch Store</title>
+    <link rel="stylesheet" href="/webjars/bootstrap/5.1.3/css/bootstrap.min.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        html, body {
+            width: 100%;
+            height: 100%;
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: radial-gradient(circle at top right, rgba(255,255,255,0.18), transparent 22%),
+                        radial-gradient(circle at bottom left, rgba(255,255,255,0.18), transparent 18%),
+                        linear-gradient(135deg, #16a085 0%, #2ecc71 45%, #3498db 100%);
+            min-height: 100vh;
+            min-height: -webkit-fill-available;
+            width: 100%;
+            background-repeat: no-repeat;
+            background-size: cover;
+            background-position: center center;
+            position: relative;
+            overflow-x: hidden;
+            overflow-y: auto;
+        }
+
+        .auth-page {
+            min-height: 100vh;
+            min-height: -webkit-fill-available;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem 1rem;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        body::before {
+            content: '';
+            position: absolute;
+            top: -90px;
+            right: -90px;
+            width: 240px;
+            height: 240px;
+            background: rgba(255,255,255,0.16);
+            border-radius: 50%;
+            filter: blur(50px);
+            z-index: 1;
+        }
+
+        body::after {
+            content: '';
+            position: absolute;
+            bottom: -110px;
+            left: -90px;
+            width: 260px;
+            height: 260px;
+            background: rgba(255,255,255,0.14);
+            border-radius: 50%;
+            filter: blur(45px);
+            z-index: 1;
+        }
+
+        .register-container {
+            max-width: 520px;
+            width: 100%;
+            padding: 3rem;
+            background: rgba(255,255,255,0.96);
+            border-radius: 24px;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.18);
+            backdrop-filter: blur(15px);
+            position: relative;
+            overflow: hidden;
+            z-index: 2;
+        }
+
+        .register-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 6px;
+            background: linear-gradient(45deg, #ff6b6b, #f7b731, #20bf6b);
+        }
+
+        .register-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .register-header h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #2c3e50;
+            margin-bottom: 0.5rem;
+        }
+
+        .register-header p {
+            color: #7f8c8d;
+            font-size: 1.1rem;
+        }
+
+        .form-floating {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-control {
+            border: 2px solid rgba(233,236,239,0.75);
+            border-radius: 14px;
+            padding: 1rem 1.5rem;
+            font-size: 1rem;
+            background: rgba(255,255,255,0.96);
+            transition: all 0.3s ease;
+        }
+
+        .form-control:focus {
+            border-color: #55c57a;
+            box-shadow: 0 0 0 0.18rem rgba(85, 197, 122, 0.35);
+            background: rgba(255,255,255,1);
+        }
+
+        .password-field-wrapper {
+            position: relative;
+        }
+
+        .password-toggle {
+            position: absolute;
+            right: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            cursor: pointer;
+            color: #6c757d;
+            font-size: 1rem;
+            transition: color 0.2s ease;
+        }
+
+        .password-toggle:hover {
+            color: #27ae60;
+        }
+
+        .btn-register {
+            background: linear-gradient(45deg, #eb5e28, #f9c80e);
+            border: none;
+            color: #1f2937;
+            font-weight: 700;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            width: 100%;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn-register:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(39, 174, 96, 0.4);
+            background: linear-gradient(45deg, #2ecc71, #27ae60);
+        }
+
+        .register-links {
+            text-align: center;
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid #e9ecef;
+        }
+
+        .register-links a {
+            color: #27ae60;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .register-links a:hover {
+            color: #2ecc71;
+        }
+
+        .back-to-home {
+            position: absolute;
+            top: 1rem;
+            left: 1rem;
+            color: #7f8c8d;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .back-to-home:hover {
+            color: #2c3e50;
+        }
+
+        .password-strength {
+            font-size: 0.9rem;
+            margin-top: 0.5rem;
+        }
+
+        .password-strength.weak {
+            color: #e74c3c;
+        }
+
+        .password-strength.medium {
+            color: #f39c12;
+        }
+
+        .password-strength.strong {
+            color: #27ae60;
+        }
+
+        @media (max-width: 576px) {
+            .register-container {
+                padding: 2rem;
+                margin: 0;
+            }
+
+            .register-header h2 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="auth-page">
+        <div class="register-container">
+            <a href="/" class="back-to-home">
+                <i class="fas fa-arrow-left me-2"></i>Back to Store
+            </a>
+            <div class="register-header">
+                <h2>Join Watch Store</h2>
+                <p>Create your account to start shopping</p>
+            </div>
+
+            <div th:if="${errorMessage}" class="alert alert-danger">
+                <i class="fas fa-exclamation-triangle me-2"></i>
+                <span th:text="${errorMessage}">Error message</span>
+            </div>
+
+            <form th:action="@{/register}" th:object="${user}" method="post">
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-floating mb-3">
+                            <input type="text" class="form-control" id="firstName" th:field="*{firstName}" placeholder="First Name" required>
+                            <label for="firstName">
+                                <i class="fas fa-user me-2"></i>First Name
+                            </label>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-floating mb-3">
+                            <input type="text" class="form-control" id="lastName" th:field="*{lastName}" placeholder="Last Name" required>
+                            <label for="lastName">
+                                <i class="fas fa-user me-2"></i>Last Name
+                            </label>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-floating mb-3">
+                    <input type="text" class="form-control" id="username" th:field="*{username}" placeholder="Username" required>
+                    <label for="username">
+                        <i class="fas fa-user-circle me-2"></i>Username
+                    </label>
+                </div>
+                <div class="form-floating mb-3">
+                    <input type="email" class="form-control" id="email" th:field="*{email}" placeholder="Email" required>
+                    <label for="email">
+                        <i class="fas fa-envelope me-2"></i>Email Address
+                    </label>
+                </div>
+                <div class="form-floating mb-3">
+                    <input type="tel" class="form-control" id="phone" th:field="*{phone}" placeholder="Phone Number">
+                    <label for="phone">
+                        <i class="fas fa-phone me-2"></i>Phone Number
+                    </label>
+                </div>
+                <div class="form-floating mb-3">
+                    <input type="text" class="form-control" id="address" th:field="*{address}" placeholder="Address" required>
+                    <label for="address">
+                        <i class="fas fa-map-marker-alt me-2"></i>Address
+                    </label>
+                </div>
+                <div class="row">
+                    <div class="col-md-4">
+                        <div class="form-floating mb-3">
+                            <input type="text" class="form-control" id="city" th:field="*{city}" placeholder="City" required>
+                            <label for="city">City</label>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="form-floating mb-3">
+                            <input type="text" class="form-control" id="state" th:field="*{state}" placeholder="State" required>
+                            <label for="state">State</label>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="form-floating mb-3">
+                            <input type="text" class="form-control" id="zipCode" th:field="*{zipCode}" placeholder="ZIP Code" required>
+                            <label for="zipCode">ZIP Code</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-floating mb-3 password-field-wrapper">
+                    <input type="password" class="form-control" id="password" th:field="*{password}" placeholder="Password" required>
+                    <label for="password">
+                        <i class="fas fa-lock me-2"></i>Password
+                    </label>
+                    <span class="password-toggle" id="registerPasswordToggle" onclick="togglePassword('password', 'registerPasswordToggle')">
+                        <i class="fas fa-eye"></i>
+                    </span>
+                    <div id="password-strength" class="password-strength"></div>
+                </div>
+                <button type="submit" class="btn btn-register w-100">
+                    <i class="fas fa-user-plus me-2"></i>Create Account
+                </button>
+            </form>
+
+            <div class="register-links">
+                <p>Already have an account? <a href="/login">Sign in here</a></p>
+            </div>
+        </div>
+    </div>
+    <script src="/webjars/bootstrap/5.1.3/js/bootstrap.bundle.min.js"></script>
+    <script>
+        function togglePassword(inputId, toggleId) {
+            const passwordInput = document.getElementById(inputId);
+            const toggleIcon = document.getElementById(toggleId).querySelector('i');
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                toggleIcon.classList.remove('fa-eye');
+                toggleIcon.classList.add('fa-eye-slash');
+            } else {
+                passwordInput.type = 'password';
+                toggleIcon.classList.remove('fa-eye-slash');
+                toggleIcon.classList.add('fa-eye');
+            }
+        }
+
+        // Simple password strength indicator
+        document.getElementById('password').addEventListener('input', function() {
+            const password = this.value;
+            const strengthIndicator = document.getElementById('password-strength');
+
+            if (password.length < 6) {
+                strengthIndicator.textContent = 'Weak password';
+                strengthIndicator.className = 'password-strength weak';
+            } else if (password.length < 10) {
+                strengthIndicator.textContent = 'Medium strength';
+                strengthIndicator.className = 'password-strength medium';
+            } else {
+                strengthIndicator.textContent = 'Strong password';
+                strengthIndicator.className = 'password-strength strong';
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Watch Store</title>
+    <link rel="stylesheet" href="/webjars/bootstrap/5.1.3/css/bootstrap.min.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        html, body {
+            width: 100%;
+            height: 100%;
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: radial-gradient(circle at top left, rgba(255,255,255,0.22), transparent 25%),
+                        radial-gradient(circle at bottom right, rgba(255,255,255,0.18), transparent 20%),
+                        linear-gradient(135deg, #5b6ee1 0%, #8e44ad 35%, #4b79a1 100%);
+            min-height: 100vh;
+            min-height: -webkit-fill-available;
+            width: 100%;
+            background-repeat: no-repeat;
+            background-size: cover;
+            background-position: center center;
+            position: relative;
+            overflow-x: hidden;
+            overflow-y: auto;
+        }
+
+        .auth-page {
+            min-height: 100vh;
+            min-height: -webkit-fill-available;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem 1rem;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        body::before {
+            content: '';
+            position: absolute;
+            top: -120px;
+            left: -100px;
+            width: 300px;
+            height: 300px;
+            background: rgba(255,255,255,0.18);
+            border-radius: 50%;
+            filter: blur(45px);
+            z-index: 1;
+        }
+
+        body::after {
+            content: '';
+            position: absolute;
+            bottom: -100px;
+            right: -80px;
+            width: 250px;
+            height: 250px;
+            background: rgba(255,255,255,0.14);
+            border-radius: 50%;
+            filter: blur(40px);
+            z-index: 1;
+        }
+
+        .login-container {
+            max-width: 450px;
+            width: 100%;
+            padding: 3rem;
+            background: rgba(255,255,255,0.96);
+            border-radius: 24px;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.18);
+            backdrop-filter: blur(15px);
+            position: relative;
+            overflow: hidden;
+            z-index: 2;
+        }
+
+        .login-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 6px;
+            background: linear-gradient(45deg, #ffd700, #ff7733, #ff3d81);
+        }
+
+        .login-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .login-header h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #2c3e50;
+            margin-bottom: 0.5rem;
+        }
+
+        .login-header p {
+            color: #7f8c8d;
+            font-size: 1.1rem;
+        }
+
+        .form-floating {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-control {
+            border: 2px solid rgba(233,236,239,0.75);
+            border-radius: 14px;
+            padding: 1rem 1.5rem;
+            font-size: 1rem;
+            background: rgba(255,255,255,0.95);
+            transition: all 0.3s ease;
+        }
+
+        .form-control:focus {
+            border-color: #6ab7ff;
+            box-shadow: 0 0 0 0.18rem rgba(106, 183, 255, 0.35);
+            background: rgba(255,255,255,1);
+        }
+
+        .password-field-wrapper {
+            position: relative;
+        }
+
+        .password-toggle {
+            position: absolute;
+            right: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            cursor: pointer;
+            color: #6c757d;
+            font-size: 1rem;
+            transition: color 0.2s ease;
+        }
+
+        .password-toggle:hover {
+            color: #3498db;
+        }
+
+        .btn-login {
+            background: linear-gradient(45deg, #f39c12, #e67e22);
+            border: none;
+            color: white;
+            font-weight: 700;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            width: 100%;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn-login:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(52, 152, 219, 0.4);
+            background: linear-gradient(45deg, #2980b9, #21618c);
+        }
+
+        .login-links {
+            text-align: center;
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid #e9ecef;
+        }
+
+        .login-links a {
+            color: #3498db;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .login-links a:hover {
+            color: #2980b9;
+        }
+
+        .back-to-home {
+            position: absolute;
+            top: 1rem;
+            left: 1rem;
+            color: #7f8c8d;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .back-to-home:hover {
+            color: #2c3e50;
+        }
+
+        .error-message {
+            background: #fee;
+            color: #e74c3c;
+            padding: 1rem;
+            border-radius: 10px;
+            margin-bottom: 1.5rem;
+            border: 1px solid #fcd0d0;
+        }
+
+        @media (max-width: 576px) {
+            .login-container {
+                padding: 2rem;
+                margin: 0;
+            }
+
+            .login-header h2 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="auth-page">
+        <div class="login-container">
+            <a href="/" class="back-to-home">
+                <i class="fas fa-arrow-left me-2"></i>Back to Store
+            </a>
+            <div class="login-header">
+                <h2>Welcome Back</h2>
+                <p>Sign in to your Watch Store account</p>
+            </div>
+
+            <div th:if="${param.error}" class="error-message">
+                <i class="fas fa-exclamation-triangle me-2"></i>
+                Invalid username/email or password.
+            </div>
+
+            <div th:if="${successMessage}" class="alert alert-success">
+                <i class="fas fa-check-circle me-2"></i>
+                <span th:text="${successMessage}">Success message</span>
+            </div>
+
+            <form th:action="@{/login}" method="post">
+                <input type="hidden" name="redirect" th:value="${redirect}" />
+                <div class="form-floating">
+                    <input type="text" class="form-control" id="username" name="username" placeholder="Username or Email" required>
+                    <label for="username">
+                        <i class="fas fa-user me-2"></i>Username or Email
+                    </label>
+                </div>
+                <div class="form-floating password-field-wrapper">
+                    <input type="password" class="form-control" id="password" name="password" placeholder="Password" required>
+                    <label for="password">
+                        <i class="fas fa-lock me-2"></i>Password
+                    </label>
+                    <span class="password-toggle" id="loginPasswordToggle" onclick="togglePassword('password', 'loginPasswordToggle')">
+                        <i class="fas fa-eye"></i>
+                    </span>
+                </div>
+                <button type="submit" class="btn btn-login">Sign In</button>
+            </form>
+
+            <div class="login-links">
+                <p>Don't have an account? <a href="/register">Create one here</a></p>
+            </div>
+        </div>
+    </div>
+    <script src="/webjars/bootstrap/5.1.3/js/bootstrap.bundle.min.js"></script>
+    <script>
+        function togglePassword(inputId, toggleId) {
+            const passwordInput = document.getElementById(inputId);
+            const toggleIcon = document.getElementById(toggleId).querySelector('i');
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                toggleIcon.classList.remove('fa-eye');
+                toggleIcon.classList.add('fa-eye-slash');
+            } else {
+                passwordInput.type = 'password';
+                toggleIcon.classList.remove('fa-eye-slash');
+                toggleIcon.classList.add('fa-eye');
+            }
+        }
+    </script>
+</body>
+</html>

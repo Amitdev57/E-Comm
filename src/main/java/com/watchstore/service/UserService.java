@@ -29,6 +29,14 @@ public class UserService implements UserDetailsService {
         return user;
     }
 
+    public User findByUsername(String username) {
+        return userRepository.findByUsername(username);
+    }
+
+    public User findByEmail(String email) {
+        return userRepository.findByEmail(email);
+    }
+
     public User saveUser(User user) {
         user.setPassword(passwordEncoder.encode(user.getPassword()));
         user.setUpdatedAt(java.time.LocalDateTime.now());

@@ -1,6 +1,9 @@
+com\watchstore\controller\WatchApiController.class
+com\watchstore\controller\WishlistApiController.class
 com\watchstore\service\OrderService.class
 com\watchstore\model\Order.class
 com\watchstore\model\User.class
+com\watchstore\controller\OrderApiController.class
 com\watchstore\model\Watch.class
 com\watchstore\repository\WishlistItemRepository.class
 com\watchstore\controller\WatchController.class
@@ -12,7 +15,6 @@ com\watchstore\service\CartService.class
 com\watchstore\repository\CartItemRepository.class
 com\watchstore\model\WishlistItem.class
 com\watchstore\repository\UserRepository.class
-com\watchstore\config\SecurityConfig.class
 com\watchstore\model\OrderForm.class
 com\watchstore\DataLoader.class
 com\watchstore\service\WatchService.class
@@ -22,4 +24,5 @@ com\watchstore\model\CartItem.class
 com\watchstore\service\WishlistService.class
 com\watchstore\repository\WatchRepository.class
 com\watchstore\repository\OrderRepository.class
+com\watchstore\controller\CartApiController.class
 com\watchstore\config\AppConfig.class
